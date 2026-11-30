@@ -10,6 +10,8 @@ Return the running sum of `nums`.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -44,19 +46,23 @@ Output: [3,4,6,16,17]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 44.3 MB (beats 35.91%)  
-**Submitted:** 2026-07-19T13:08:39.704Z  
+**Runtime:** 2 ms (beats 4.56%)  
+**Memory:** 43.8 MB (beats 56.01%)  
+**Submitted:** 2026-11-30T08:30:37.060Z  
 
 ```java
 class Solution {
     public int[] runningSum(int[] nums) {
-        int sum=0;
-        for(int i=0;i<nums.length;i++){
-            sum+=nums[i];
-            nums[i]=sum;
+        int n=nums.length;
+        int[] ans=new int[n];
+        for(int i=0;i<n;i++){
+            int sum=0;
+            for(int j=0;j<=i;j++){
+                sum+=nums[j];
+            }
+            ans[i]=sum;
         }
-        return nums;
+        return ans;
     }
 }
 ```
