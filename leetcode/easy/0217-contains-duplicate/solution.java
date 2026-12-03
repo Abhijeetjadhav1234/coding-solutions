@@ -1,11 +1,13 @@
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        HashSet<Integer>set=new HashSet<>();
+        HashMap<Integer,Integer>map=new HashMap<>();
         for(int i:nums){
-            if(set.contains(i))
-            return true;
-            set.add(i);
+            map.put(i,map.getOrDefault(i,0)+1);
+            if(map.get(i)==2){
+                return true;
+            }
         }
         return false;
+
     }
 }
