@@ -46,20 +46,22 @@ All elements are distinct.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 17 ms (beats 83.18%)  
-**Memory:** 107.4 MB (beats 67.79%)  
-**Submitted:** 2026-11-29T11:27:56.100Z  
+**Runtime:** 30 ms (beats 6.07%)  
+**Memory:** 106.4 MB (beats 76.20%)  
+**Submitted:** 2026-12-03T05:24:01.620Z  
 
 ```java
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        HashSet<Integer>set=new HashSet<>();
+        HashMap<Integer,Integer>map=new HashMap<>();
         for(int i:nums){
-            if(set.contains(i))
-            return true;
-            set.add(i);
+            map.put(i,map.getOrDefault(i,0)+1);
+            if(map.get(i)==2){
+                return true;
+            }
         }
         return false;
+
     }
 }
 ```
