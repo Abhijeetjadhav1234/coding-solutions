@@ -64,24 +64,20 @@ Java
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 47 MB (beats 52.42%)  
-**Submitted:** 2026-11-30T08:49:31.266Z  
+**Memory:** 47 MB (beats 38.76%)  
+**Submitted:** 2026-12-03T05:39:37.277Z  
 
 ```java
 class Solution {
     public int missingNumber(int[] nums) {
-       int sum1=0;
-       int sum2=0;
        int n=nums.length;
-       for(int i=1;i<=n;i++){
-          sum1+=i;
-       } 
+       int sum=((n+1)*n)/2;
+    
+       int sum2=0;
        for(int i=0;i<n;i++){
         sum2+=nums[i];
        }
-
-       int ans=sum1-sum2;
-       return ans;
+       return sum-sum2; 
     }
 }
 ```
