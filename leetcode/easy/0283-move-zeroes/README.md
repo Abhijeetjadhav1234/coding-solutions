@@ -42,28 +42,26 @@ Output: [0]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 96.17%)  
-**Memory:** 47.2 MB (beats 69.01%)  
-**Submitted:** 2026-12-02T05:46:57.302Z  
+**Runtime:** 2 ms (beats 96.31%)  
+**Memory:** 47.4 MB (beats 40.73%)  
+**Submitted:** 2026-12-03T08:22:27.065Z  
 
 ```java
 class Solution {
     public void moveZeroes(int[] nums) {
-
         int cnt=0;
         int k=0;
         for(int i=0;i<nums.length;i++){
-           if(nums[i]!=0){
-            nums[k++]=nums[i];
-           }
-           else{
-            cnt++;
-           }
+            if(nums[i]!=0){
+                nums[k++]=nums[i];
+            }
+            else{
+                cnt++;
+            }
         }
         for(int i=nums.length-cnt;i<nums.length;i++){
             nums[i]=0;
         }
-        
     }
 }
 ```
