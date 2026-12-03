@@ -47,20 +47,16 @@ Output: [3,4,6,16,17]
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43.6 MB (beats 89.15%)  
-**Submitted:** 2026-12-01T12:56:20.838Z  
+**Memory:** 43.9 MB (beats 50.92%)  
+**Submitted:** 2026-12-03T05:26:47.699Z  
 
 ```java
 class Solution {
     public int[] runningSum(int[] nums) {
-        
+        int sum=nums[0];
         for(int i=1;i<nums.length;i++){
-            int sum=nums[i-1];
-          for(int j=i;j<=i;j++){
-            sum+=nums[j];
-
-          }
-          nums[i]=sum;
+            sum+=nums[i];
+            nums[i]=sum;
         }
         return nums;
     }
