@@ -10,6 +10,8 @@ Given a string `s`, return `true` *if it is a  **palindrome**, or* `false` *othe
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -48,33 +50,32 @@ Since an empty string reads the same forward and backward, it is a palindrome.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 99.31%)  
-**Memory:** 43.9 MB (beats 96.54%)  
-**Submitted:** 2026-08-01T12:07:30.509Z  
+**Runtime:** 3 ms (beats 85.74%)  
+**Memory:** 43.7 MB (beats 78.86%)  
+**Submitted:** 2026-12-04T09:46:22.656Z  
 
 ```java
 class Solution {
     public boolean isPalindrome(String s) {
-        int l=0;
-        int h=s.length()-1;
-        while(l<h){
-            char ch1=s.charAt(l);
-            char ch2=s.charAt(h);
-            if (!Character.isLetterOrDigit(ch1))
-    l++;
-else if (!Character.isLetterOrDigit(ch2))
-    h--;
-            else {if(Character.toLowerCase(ch1)!=Character.toLowerCase(ch2))
-                return false;
-            l++;
-            h--;
+        int i=0;
+        int l=s.length()-1;
+        while(i<l){
+            char ch1=s.charAt(i);
+            char ch2=s.charAt(l);
+            if(!Character.isLetterOrDigit(ch1)){
+                i++;
             }
-            
-
-        }    
+            else if(!Character.isLetterOrDigit(ch2)){
+                l--;
+            }
+            else {if(Character.toLowerCase(ch1)!=Character.toLowerCase(ch2)){
+                return false;
+            }
+            l--;
+            i++;}
+        }
         return true;
     }
-
 }
 ```
 
