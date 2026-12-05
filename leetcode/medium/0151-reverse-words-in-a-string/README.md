@@ -57,23 +57,23 @@ Explanation: You need to reduce multiple spaces between two words to a single sp
 ## Solution
 
 **Language:** Java  
-**Runtime:** 6 ms (beats 84.68%)  
-**Memory:** 43.5 MB (beats 92.05%)  
-**Submitted:** 2026-12-05T08:58:49.241Z  
+**Runtime:** 11 ms (beats 16.81%)  
+**Memory:** 46.4 MB (beats 16.23%)  
+**Submitted:** 2026-12-05T08:56:55.916Z  
 
 ```java
 class Solution {
     public String reverseWords(String s) {
         s=s.trim();
         String[] w=s.split("\\s+");
-        StringBuilder r=new StringBuilder();
+        String r="";
          for(int i=w.length-1;i>=0;i--){
-         r.append(w[i]);
+         r=r+w[i];
          if(i>0){
-            r.append(" ");
+            r=r+" ";
          }
          }  
-         return r.toString();
+         return r;
            }
 }
 ```
