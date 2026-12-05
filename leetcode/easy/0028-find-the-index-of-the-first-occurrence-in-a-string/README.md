@@ -39,41 +39,34 @@ Explanation: "leeto" did not occur in "leetcode", so we return -1.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-05T12:10:17.858Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 42.7 MB (beats 48.47%)  
+**Submitted:** 2026-12-05T12:25:20.862Z  
 
 ```java
 class Solution {
     public int strStr(String haystack, String needle) {
-        int h=haystack.length();
-        int n=needle.length();
-        if(h<n){
+
+        int h = haystack.length();
+        int n = needle.length();
+
+        if(h < n) {
             return -1;
         }
 
-        for(int i=0;i<h;i++){
-            int j=0;
-            int e=i+1;
-            while(j<n){
-                if(j==n-1){
-            return e-1;
-           }
-                char ch=haystack.charAt(i);
-            char ch2=needle.charAt(j);
-           if(ch!=ch2){
-            i=e;
-            break;
-           }
-           
-           j++;
-           i++;
+        for(int i = 0; i <= h - n; i++) {
+
+            String ans = haystack.substring(i, i + n);
+
+            if(needle.equals(ans)) {
+                return i;
             }
-       
         }
+
         return -1;
     }
 }
+
 ```
 
 ---
