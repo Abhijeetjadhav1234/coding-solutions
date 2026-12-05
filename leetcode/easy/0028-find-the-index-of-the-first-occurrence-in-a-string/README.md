@@ -40,8 +40,8 @@ Explanation: "leeto" did not occur in "leetcode", so we return -1.
 
 **Language:** Java  
 **Runtime:** 0 ms  
-**Memory:** 41.6 MB  
-**Submitted:** 2026-12-05T12:09:21.957Z  
+**Memory:** 42 MB  
+**Submitted:** 2026-12-05T12:10:17.858Z  
 
 ```java
 class Solution {
@@ -56,15 +56,16 @@ class Solution {
             int j=0;
             int e=i+1;
             while(j<n){
+                if(j==n-1){
+            return e-1;
+           }
                 char ch=haystack.charAt(i);
             char ch2=needle.charAt(j);
            if(ch!=ch2){
             i=e;
             break;
            }
-           if(j==n-1){
-            return e-1;
-           }
+           
            j++;
            i++;
             }
