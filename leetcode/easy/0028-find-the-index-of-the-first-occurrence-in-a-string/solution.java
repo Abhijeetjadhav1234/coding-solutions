@@ -10,15 +10,16 @@ class Solution {
             int j=0;
             int e=i+1;
             while(j<n){
+                if(j==n-1){
+            return e-1;
+           }
                 char ch=haystack.charAt(i);
             char ch2=needle.charAt(j);
            if(ch!=ch2){
             i=e;
             break;
            }
-           if(j==n-1){
-            return e-1;
-           }
+           
            j++;
            i++;
             }
