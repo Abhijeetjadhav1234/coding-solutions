@@ -8,6 +8,8 @@ Given a string `s`, find the length of the  **longest**   **substring**  without
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -46,9 +48,9 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1173 ms (beats 5.07%)  
-**Memory:** 48.5 MB (beats 5.23%)  
-**Submitted:** 2026-08-04T12:36:41.272Z  
+**Runtime:** 0 ms  
+**Memory:** 42.1 MB  
+**Submitted:** 2026-12-06T07:57:48.498Z  
 
 ```java
 class Solution {
@@ -56,25 +58,21 @@ class Solution {
         if(1==s.length())
         return 1;
 
-        int maxcount=0;
-       
+        int ans=0;
         for(int i=0;i<s.length();i++){
-             Set<Character>set=new HashSet<>();
+            Set<Character>set=new HashSet<>();
             for(int j=i;j<s.length();j++){
                 char ch=s.charAt(j);
                 if(!set.contains(ch)){
                     set.add(ch);
-                    maxcount=Math.max(maxcount,set.size());
-                    
+                    ans=Math.max(ans,set.size());
                 }
                 else{
                     break;
                 }
-                
-
-            }
+            } 
         }
-        return maxcount;
+        return ans;
     }
 }
 ```
