@@ -4,19 +4,19 @@ class Solution {
         return 1;
 
         int ans=0;
-        for(int i=0;i<s.length();i++){
+        int l=0;
             Set<Character>set=new HashSet<>();
-            for(int j=i;j<s.length();j++){
-                char ch=s.charAt(j);
-                if(!set.contains(ch)){
-                    set.add(ch);
-                    ans=Math.max(ans,set.size());
+            for(int i=0;i<s.length();i++){
+                char ch=s.charAt(i);
+                while(set.contains(ch)){
+                    set.remove(s.charAt(l));
+                    l++;
                 }
-                else{
-                    break;
-                }
+                set.add(ch);
+                ans=Math.max(ans,set.size());
+                
             } 
-        }
+        
         return ans;
     }
 }
