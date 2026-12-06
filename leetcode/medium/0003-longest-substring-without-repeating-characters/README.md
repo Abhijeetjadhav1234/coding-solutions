@@ -48,9 +48,9 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.1 MB  
-**Submitted:** 2026-12-06T07:57:48.498Z  
+**Runtime:** 1172 ms (beats 5.02%)  
+**Memory:** 47.8 MB (beats 16.00%)  
+**Submitted:** 2026-12-06T07:57:54.293Z  
 
 ```java
 class Solution {
