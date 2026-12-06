@@ -48,9 +48,9 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1172 ms (beats 5.02%)  
-**Memory:** 47.8 MB (beats 16.00%)  
-**Submitted:** 2026-12-06T07:57:54.293Z  
+**Runtime:** 66 ms (beats 50.09%)  
+**Memory:** 47.2 MB (beats 80.64%)  
+**Submitted:** 2026-12-06T08:03:13.413Z  
 
 ```java
 class Solution {
@@ -59,19 +59,19 @@ class Solution {
         return 1;
 
         int ans=0;
-        for(int i=0;i<s.length();i++){
+        int l=0;
             Set<Character>set=new HashSet<>();
-            for(int j=i;j<s.length();j++){
-                char ch=s.charAt(j);
-                if(!set.contains(ch)){
-                    set.add(ch);
-                    ans=Math.max(ans,set.size());
+            for(int i=0;i<s.length();i++){
+                char ch=s.charAt(i);
+                while(set.contains(ch)){
+                    set.remove(s.charAt(l));
+                    l++;
                 }
-                else{
-                    break;
-                }
+                set.add(ch);
+                ans=Math.max(ans,set.size());
+                
             } 
-        }
+        
         return ans;
     }
 }
