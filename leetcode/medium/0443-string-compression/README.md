@@ -64,32 +64,32 @@ After modifying the input array in-place, the first 4 characters of chars should
 
 **Language:** Java  
 **Runtime:** 2 ms (beats 38.07%)  
-**Memory:** 44.6 MB (beats 93.88%)  
-**Submitted:** 2026-12-07T11:59:19.780Z  
+**Memory:** 45 MB (beats 54.25%)  
+**Submitted:** 2026-12-07T12:20:43.192Z  
 
 ```java
 class Solution {
     public int compress(char[] chars) {
         int i=0;
         int n=chars.length;
-        StringBuilder sb=new StringBuilder();
+        int idx=0;
         while(i<n){
             int j=i;
             char ch=chars[i];
             while(j<n && chars[j]==ch){
               j++;
             }
+            chars[idx++]=ch;
             int count=j-i;
-            sb.append(ch);
             if(count>1){
-              sb.append(count);
+              String s= String.valueOf(count);
+              for(char c:s.toCharArray()){
+                chars[idx++]=c;
+              }
             }
             i=j;   
         }
-        for(int k=0;k<sb.length();k++){
-            chars[k]=sb.charAt(k);
-        }
-        return sb.length();
+        return idx;
 
     }
 }
