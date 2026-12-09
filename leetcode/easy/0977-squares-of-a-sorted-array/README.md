@@ -43,9 +43,9 @@ Output: [4,9,9,49,121]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 12 ms (beats 6.72%)  
-**Memory:** 46.7 MB (beats 77.42%)  
-**Submitted:** 2026-12-09T05:01:32.292Z  
+**Runtime:** 647 ms (beats 5.11%)  
+**Memory:** 47.1 MB (beats 35.57%)  
+**Submitted:** 2026-12-09T05:11:13.014Z  
 
 ```java
 class Solution {
@@ -53,7 +53,19 @@ class Solution {
       for(int i=0;i<nums.length;i++){
         nums[i]=nums[i]*nums[i];
       }
-      Arrays.sort(nums);
+      
+      int n=nums.length;
+      for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            if(nums[i]<nums[j]){
+                int temp=nums[j];
+                nums[j]=nums[i];
+                nums[i]=temp;
+            }
+        }
+      }
+
+      
       return nums;
 
     }
