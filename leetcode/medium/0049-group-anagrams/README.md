@@ -45,22 +45,24 @@ Java
 ## Solution
 
 **Language:** Java  
-**Runtime:** 6 ms (beats 99.60%)  
-**Memory:** 49 MB (beats 87.39%)  
-**Submitted:** 2026-12-06T06:43:32.308Z  
+**Runtime:** 7 ms (beats 85.63%)  
+**Memory:** 49.6 MB (beats 30.55%)  
+**Submitted:** 2026-12-09T10:46:38.716Z  
 
 ```java
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
-       HashMap<String,List<String>>map=new HashMap<>();
-       for(String s:strs){
-        char[] arr=s.toCharArray();
-        Arrays.sort(arr);
-        String key=new String(arr);
-        map.putIfAbsent(key,new ArrayList<>());
-        map.get(key).add(s);
-       } 
-       return new ArrayList<>(map.values());
+        HashMap<String,List<String>>map=new HashMap<>();
+        for(int i=0;i<strs.length;i++){
+            String s=new String(strs[i]);
+            char[] a=s.toCharArray();
+            Arrays.sort(a);
+             String key=new String(a);
+
+            map.putIfAbsent(key,new ArrayList<>());
+            map.get(key).add(s);
+        }
+        return new ArrayList<>(map.values());
     }
 }
 ```
