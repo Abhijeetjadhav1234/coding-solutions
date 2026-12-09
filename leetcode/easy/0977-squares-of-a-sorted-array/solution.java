@@ -5,18 +5,24 @@ class Solution {
       }
       
       int n=nums.length;
-      for(int i=0;i<n;i++){
-        for(int j=0;j<n;j++){
-            if(nums[i]<nums[j]){
-                int temp=nums[j];
-                nums[j]=nums[i];
-                nums[i]=temp;
-            }
+      int l=0;
+      int r=n-1;
+      int ind=n-1;
+      int[] ans=new int[n];
+      while(ind>=0){
+        if(nums[l]<nums[r]){
+            ans[ind--]=nums[r];
+            r--;
         }
+        else{
+            ans[ind--]=nums[l];
+            l++;
+        }
+
       }
 
       
-      return nums;
+      return ans;
 
     }
 }
