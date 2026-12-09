@@ -56,21 +56,29 @@ Output: 3
 ## Solution
 
 **Language:** Java  
-**Runtime:** 22 ms (beats 27.97%)  
-**Memory:** 91.5 MB (beats 11.26%)  
-**Submitted:** 2026-12-09T08:31:23.711Z  
+**Runtime:** 5 ms (beats 68.91%)  
+**Memory:** 81.4 MB (beats 87.79%)  
+**Submitted:** 2026-12-09T09:00:02.717Z  
 
 ```java
 class Solution {
     public int findDuplicate(int[] nums) {
-        Set<Integer>set=new HashSet<>();
-        for(int i=0;i<nums.length;i++){
-            if(set.contains(nums[i])){
-                return nums[i];
+        int slow=nums[0];
+        int fast=nums[0];
+        while(true){
+            slow=nums[slow];
+            fast=nums[nums[fast]];
+            if(fast==slow){
+                break;
             }
-            set.add(nums[i]);
         }
-        return 0;
+        slow=nums[0];
+        while(slow!=fast){
+            slow=nums[slow];
+            fast=nums[fast];
+        }
+
+        return slow;
     }
 }
 ```
