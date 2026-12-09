@@ -43,9 +43,9 @@ Output: [4,9,9,49,121]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 647 ms (beats 5.11%)  
-**Memory:** 47.1 MB (beats 35.57%)  
-**Submitted:** 2026-12-09T05:11:13.014Z  
+**Runtime:** 1 ms (beats 100.00%)  
+**Memory:** 47 MB (beats 48.82%)  
+**Submitted:** 2026-12-09T05:40:43.875Z  
 
 ```java
 class Solution {
@@ -55,18 +55,24 @@ class Solution {
       }
       
       int n=nums.length;
-      for(int i=0;i<n;i++){
-        for(int j=0;j<n;j++){
-            if(nums[i]<nums[j]){
-                int temp=nums[j];
-                nums[j]=nums[i];
-                nums[i]=temp;
-            }
+      int l=0;
+      int r=n-1;
+      int ind=n-1;
+      int[] ans=new int[n];
+      while(ind>=0){
+        if(nums[l]<nums[r]){
+            ans[ind--]=nums[r];
+            r--;
         }
+        else{
+            ans[ind--]=nums[l];
+            l++;
+        }
+
       }
 
       
-      return nums;
+      return ans;
 
     }
 }
