@@ -1,25 +1,23 @@
 class Solution {
     public String reverseWords(String s) {
+        StringBuilder ans=new StringBuilder();
         int i=s.length()-1;
-        StringBuilder r=new StringBuilder();
-         while(i>=0){
-         while(i>=0 && s.charAt(i)==' '){
-            i--;
-         }
-         if(i<0){
-            break;
-         }
-         int end=i;
-         while(i>=0 && s.charAt(i)!=' '){
-            i--;
+        int j=i;
+        while(i>=0){
+                        if(ans.length()>0){
+                ans.append(" ");
+            }
+            while(i>=0 && s.charAt(i)!=' '){
+                i--;
+            }
+            ans.append(s.substring(i+1,j+1));
 
-         }
-         if(r.length()>0){
-            r.append(" ");
-         }
-         String word=s.substring(i+1,end+1);
-         r.append(word);
-         }  
-         return r.toString();
-           }
+            while(i>=0 && s.charAt(i)==' '){
+                i--;
+            }
+            
+            j=i;
+        }
+        return ans.toString();
+    }
 }
