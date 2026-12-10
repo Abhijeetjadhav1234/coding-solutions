@@ -63,30 +63,26 @@ Note that because m = 0, there are no elements in nums1. The 0 is only there to 
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 43 MB (beats 94.80%)  
-**Submitted:** 2026-12-06T08:34:14.588Z  
+**Memory:** 43.2 MB (beats 77.34%)  
+**Submitted:** 2026-12-10T15:51:00.171Z  
 
 ```java
 class Solution {
     public void merge(int[] nums1, int m, int[] nums2, int n) {
-       int[] ans=new int[m+n];
-       int k=ans.length-1;
+       int k=nums1.length-1;
        int i=m-1;
        int j=n-1;
-
-       while(i>=0 && j>=0){
+       while(i>=0 && j>=0 ){
         if(nums1[i]>nums2[j]){
             nums1[k--]=nums1[i--];
         }
         else{
             nums1[k--]=nums2[j--];
         }
+       } 
+       while(j>=0){
+        nums1[k--]=nums2[j--];
        }
-       while (j >= 0) {
-            nums1[k--] = nums2[j--];
-        }
-
-       
     }
 }
 ```
