@@ -4,13 +4,13 @@
 
 ## Problem
 
-Given an input string `s`, reverse the order of the  **words**.
+Given an input string `s`, reverse the order of the **words**.
 
-A  **word**  is defined as a sequence of non-space characters. The  **words**  in `s` will be separated by at least one space.
+A **word** is defined as a sequence of non-space characters. The **words** in `s` will be separated by at least one space.
 
-Return  *a string of the words in reverse order concatenated by a single space.* 
+Return *a string of the words in reverse order concatenated by a single space.* 
 
- **Note**  that `s` may contain leading or trailing spaces or multiple spaces between two words. The returned string should only have a single space separating the words. Do not include any extra spaces.
+ **Note** that `s` may contain leading or trailing spaces or multiple spaces between two words. The returned string should only have a single space separating the words. Do not include any extra spaces.
 
  
 
@@ -27,7 +27,7 @@ Output: "blue is sky the"
  **Example 2:** 
 
 ```
-Input: s = "  hello world  "
+Input: s = " hello world "
 Output: "world hello"
 Explanation: Your reversed string should not contain leading or trailing spaces.
 
@@ -36,7 +36,7 @@ Explanation: Your reversed string should not contain leading or trailing spaces.
  **Example 3:** 
 
 ```
-Input: s = "a good   example"
+Input: s = "a good example"
 Output: "example good a"
 Explanation: You need to reduce multiple spaces between two words to a single space in the reversed string.
 
@@ -46,9 +46,9 @@ Explanation: You need to reduce multiple spaces between two words to a single sp
 
  **Constraints:** 
 
-- 1 <= s.length <= 104
-- s contains English letters (upper-case and lower-case), digits, and spaces ' '.
-- There is at least one word in s.
+- `1 <= s.length <= 104`
+- `s` contains English letters (upper-case and lower-case), digits, and spaces `' '`.
+- There is **at least one** word in `s`.
 
  
 
@@ -57,32 +57,27 @@ Explanation: You need to reduce multiple spaces between two words to a single sp
 ## Solution
 
 **Language:** Java  
-**Runtime:** 4 ms (beats 96.78%)  
-**Memory:** 43.9 MB (beats 62.95%)  
-**Submitted:** 2026-12-09T10:24:09.003Z  
+**Runtime:** 7 ms (beats 74.48%)  
+**Memory:** 44.1 MB (beats 33.31%)  
+**Submitted:** 2026-12-17T05:30:16.620Z  
 
 ```java
 class Solution {
     public String reverseWords(String s) {
+        s=s.trim();
+        String[] arr=s.split("\\s+") ;
         StringBuilder ans=new StringBuilder();
-        int i=s.length()-1;
-        int j=i;
-        while(i>=0){
-                        if(ans.length()>0){
-                ans.append(" ");
-            }
-            while(i>=0 && s.charAt(i)!=' '){
-                i--;
-            }
-            ans.append(s.substring(i+1,j+1));
-
-            while(i>=0 && s.charAt(i)==' '){
-                i--;
+        for(int i=arr.length-1;i>=0;i--){
+            ans.append(arr[i]);
+            if(i>0){
+               ans.append(" ");
             }
             
-            j=i;
+
         }
         return ans.toString();
+
+
     }
 }
 ```
