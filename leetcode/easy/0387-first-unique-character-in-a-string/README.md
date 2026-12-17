@@ -4,7 +4,7 @@
 
 ## Problem
 
-Given a string `s`, find the  **first**  non-repeating character in it and return its index. If it  **does not**  exist, return `-1`.
+Given a string `s`, find the **first** non-repeating character in it and return its index. If it **does not** exist, return `-1`.
 
  
 
@@ -12,9 +12,9 @@ Original
 Java
  **Example 1:** 
 
- **Input:**  s = "leetcode"
+ **Input:** s = "leetcode"
 
- **Output:**  0
+ **Output:** 0
 
  **Explanation:** 
 
@@ -22,45 +22,46 @@ The character `'l'` at index 0 is the first character that does not occur at any
 
  **Example 2:** 
 
- **Input:**  s = "loveleetcode"
+ **Input:** s = "loveleetcode"
 
- **Output:**  2
+ **Output:** 2
 
  **Example 3:** 
 
- **Input:**  s = "aabb"
+ **Input:** s = "aabb"
 
- **Output:**  -1
+ **Output:** -1
 
  
 
  **Constraints:** 
 
-- 1 <= s.length <= 105
-- s consists of only lowercase English letters.
+- `1 <= s.length <= 105`
+- `s` consists of only lowercase English letters.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 7 ms (beats 68.62%)  
-**Memory:** 46.7 MB (beats 32.62%)  
-**Submitted:** 2026-12-05T11:05:59.268Z  
+**Runtime:** 7 ms (beats 71.71%)  
+**Memory:** 46.5 MB (beats 56.68%)  
+**Submitted:** 2026-12-17T05:51:59.402Z  
 
 ```java
 class Solution {
     public int firstUniqChar(String s) {
-        int[] freq=new int[26];
+        int[] arr=new int[26];
         for(int i=0;i<s.length();i++){
             char ch=s.charAt(i);
-            freq[ch-'a']++;
-            }
-            for(int j=0;j<s.length();j++){
-              char ch=s.charAt(j);
-              if(freq[ch-'a']==1){
-                return j;
-              }  
-            }
-        
+            arr[ch-'a']++;
+        }
+        for(int i=0;i<s.length();i++){
+
+                    char ch=s.charAt(i);
+                    if(arr[ch-'a']==1){
+                        return i;
+                        }
+                    
+             }
         return -1;
     }
 }
