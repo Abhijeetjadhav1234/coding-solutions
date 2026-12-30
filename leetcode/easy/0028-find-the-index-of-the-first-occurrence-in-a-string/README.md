@@ -33,40 +33,43 @@ Explanation: "leeto" did not occur in "leetcode", so we return -1.
 
  **Constraints:** 
 
-- 1 <= haystack.length, needle.length <= 104
-- haystack and needle consist of only lowercase English characters.
+- `1 <= haystack.length, needle.length <= 104`
+- `haystack` and `needle` consist of only lowercase English characters.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 42.7 MB (beats 48.47%)  
-**Submitted:** 2026-12-05T12:25:20.862Z  
+**Runtime:** 195 ms (beats 5.15%)  
+**Memory:** 42.5 MB (beats 67.03%)  
+**Submitted:** 2026-12-30T09:53:01.065Z  
 
 ```java
 class Solution {
     public int strStr(String haystack, String needle) {
+        int ans=0;
+        int i=0;
+        while(i<haystack.length()){
+            ans=i;
+            int j=0;
+            int s=i;
+            while(j<needle.length() && s<haystack.length()){
+                char ch1=haystack.charAt(s);
+                char ch2=needle.charAt(j);
+                if(ch1!=ch2){
+                    break;
+                }
+                j++;
+                s++;
 
-        int h = haystack.length();
-        int n = needle.length();
-
-        if(h < n) {
-            return -1;
-        }
-
-        for(int i = 0; i <= h - n; i++) {
-
-            String ans = haystack.substring(i, i + n);
-
-            if(needle.equals(ans)) {
-                return i;
             }
+            if(j==needle.length()){
+                return ans;
+            }
+            i++;
         }
-
         return -1;
     }
 }
-
 ```
 
 ---
