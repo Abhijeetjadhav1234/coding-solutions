@@ -34,38 +34,37 @@ Explanation: 2 does not exist in nums so return -1
 
  **Constraints:** 
 
-- 1 <= nums.length <= 104
-- -104 < nums[i], target < 104
-- All the integers in nums are unique.
-- nums is sorted in ascending order.
+- `1 <= nums.length <= 104`
+- `-104 < nums[i], target < 104`
+- All the integers in `nums` are **unique**.
+- `nums` is sorted in ascending order.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 48 MB (beats 49.25%)  
-**Submitted:** 2026-12-02T11:25:11.472Z  
+**Runtime:** 0 ms  
+**Memory:** 42 MB  
+**Submitted:** 2026-12-30T10:40:47.712Z  
 
 ```java
 class Solution {
     public int search(int[] nums, int target) {
-        int s=0;
-        int e=nums.length-1;
-        int ans=-1;
-        while(s<=e){
-            int mid=e+(s-e)/2;
-            if(nums[mid]==target){
-                return mid;
-            }
-            else if(nums[mid]>target){
-                e=mid-1;
-            }
-            else{
-              s=mid+1;
-            }
+     int l=0;
+     int r=nums.length-1;
+     while(l<r){
+        int mid=(r+(r-l))/2;
+        if(nums[mid]==target){
+            return mid;
         }
-        return ans;
-        
+        else if(nums[mid]<target){
+            l=mid+1;
+        }
+        else{
+            r=mid-1;
+        }
+     }
+     return -1;
+
     }
 }
 ```
