@@ -42,16 +42,17 @@ Explanation: 2 does not exist in nums so return -1
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-30T10:40:47.712Z  
+**Runtime:** 2 ms (beats 1.09%)  
+**Memory:** 47.6 MB (beats 79.87%)  
+**Submitted:** 2026-12-30T10:40:52.019Z  
 
 ```java
 class Solution {
     public int search(int[] nums, int target) {
+     
      int l=0;
      int r=nums.length-1;
-     while(l<r){
+     while(l<=r){
         int mid=(r+(r-l))/2;
         if(nums[mid]==target){
             return mid;
